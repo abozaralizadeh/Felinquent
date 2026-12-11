@@ -455,6 +455,7 @@
     .n-tile { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px 24px; box-shadow: var(--shadow); }
     .n-tile-n { display: block; font: 600 clamp(2rem, 4.2vw, 2.8rem)/1.05 "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
     .n-tile-l { display: block; margin-top: 6px; color: var(--ink-soft); font-size: .95rem; }
+    .n-note { color: var(--ink-soft); font-size: .9rem; margin-top: -4px; max-width: 46em; }
     .n-chart { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 24px; box-shadow: var(--shadow); min-width: 0; }
     .n-chart h3 { font: 600 1.05rem "Instrument Sans", system-ui, sans-serif; letter-spacing: 0; }
     .n-chart .n-sub { color: var(--ink-soft); font-size: .9rem; margin-top: 2px; }
@@ -943,23 +944,24 @@
     <div class="wrap">
       <p class="kicker reveal">06 / how many</p>
       <h2 class="reveal">How many are out there.</h2>
-      <p class="lead reveal">Live numbers from the app's one anonymous ping a day. There's no ID and nothing about you in it, just totals. Counting started with 0.1.16, and <b>Share usage counts</b> in the menu turns it off. <a class="inline" href="https://github.com/abozaralizadeh/Felinquent/blob/main/PRIVACY.md">What exactly is sent</a>.</p>
+      <p class="lead reveal">Live totals from the app's one anonymous ping a day, all of it since counting started with 0.1.16 on 10 Nov 2026. There's no ID and nothing about you in it, and <b>Share usage counts</b> in the menu turns it off. <a class="inline" href="https://github.com/abozaralizadeh/Felinquent/blob/main/PRIVACY.md">What exactly is sent</a>.</p>
       <div class="nums reveal" id="nums">
         <div class="n-tiles">
           <div class="n-tile"><span class="n-tile-n" data-n="installs">&hellip;</span><span class="n-tile-l">installs</span></div>
-          <div class="n-tile"><span class="n-tile-n" data-n="daily">&hellip;</span><span class="n-tile-l" data-l="daily">daily users</span></div>
-          <div class="n-tile"><span class="n-tile-n" data-n="weekly">&hellip;</span><span class="n-tile-l" data-l="weekly">weekly users</span></div>
-          <div class="n-tile"><span class="n-tile-n" data-n="monthly">&hellip;</span><span class="n-tile-l" data-l="monthly">monthly users</span></div>
+          <div class="n-tile"><span class="n-tile-n" data-n="days">&hellip;</span><span class="n-tile-l">days of use</span></div>
+          <div class="n-tile"><span class="n-tile-n" data-n="weeks">&hellip;</span><span class="n-tile-l">weeks of use</span></div>
+          <div class="n-tile"><span class="n-tile-n" data-n="months">&hellip;</span><span class="n-tile-l">months of use</span></div>
         </div>
+        <p class="n-note">All since 10 Nov 2026. A day of use is one install running on one day, and weeks and months count the same way: three installs that run all week make 21 days of use and 3 weeks of use.</p>
         <div class="n-chart">
           <h3>Daily users</h3>
-          <p class="n-sub">The last 30 days. Hover or tap a day for its numbers.</p>
-          <div class="n-days" id="days" role="img" aria-label="Daily users over the last 30 days"></div>
+          <p class="n-sub" id="days-sub">Every day since 10 Nov 2026. Hover or tap a day for its numbers.</p>
+          <div class="n-days" id="days" role="img" aria-label="Daily users on every day since counting started"></div>
           <div class="n-days-axis"><span id="days-from"></span><span>today</span></div>
         </div>
         <div class="n-splits">
-          <div class="n-chart"><h3>Mac or Windows</h3><p class="n-sub" data-week></p><div class="n-split" data-split="os"></div></div>
-          <div class="n-chart"><h3>Which animal</h3><p class="n-sub" data-week></p><div class="n-split" data-split="character"></div></div>
+          <div class="n-chart"><h3>Mac or Windows</h3><p class="n-sub" data-total></p><div class="n-split" data-split="os"></div></div>
+          <div class="n-chart"><h3>Which animal</h3><p class="n-sub" data-total></p><div class="n-split" data-split="character"></div></div>
         </div>
         <details class="n-nums-table"><summary>All of it as a table</summary><div id="nums-table"></div></details>
       </div>
@@ -1364,8 +1366,8 @@
 })();
 </script>
 <script>
-// The numbers section: live totals from the relay (the app's anonymous daily ping; what's sent
-// is in PRIVACY.md). It only reads; nothing about the visitor goes out.
+// The numbers section: live all-time totals from the relay (the app's anonymous daily ping; what's
+// sent is in PRIVACY.md). It only reads; nothing about the visitor goes out.
 (() => {
   const box = document.getElementById("nums");
   if (!box) return;
@@ -1373,6 +1375,7 @@
   const NAMES = { mac: "Mac", windows: "Windows", tabby: "Tabby", inky: "Inky", pearl: "Pearl", mochi: "Mochi", bandit: "Bandit", biscuit: "Biscuit", chili: "Chili", clover: "Clover", hazel: "Hazel", other: "Other", unknown: "Not set" };
   const fmt = (n) => n.toLocaleString("en-US");
   const dayName = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+  const dateName = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const fail = (msg) => { box.querySelectorAll("[data-n]").forEach((n) => (n.textContent = "?")); const d = document.getElementById("days"); d.replaceChildren(el("p", "n-empty", msg)); d.style.border = "0"; };
   // One try at an address, given up after ms; only a real stats answer counts.
@@ -1381,34 +1384,26 @@
     const t = setTimeout(() => c.abort(), ms);
     return fetch(url, { mode: "cors", credentials: "omit", signal: c.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then((s) => (s && s.today && Array.isArray(s.days) ? s : Promise.reject(new Error("not the stats"))))
+      .then((s) => (s && s.total && Array.isArray(s.total.history) ? s : Promise.reject(new Error("not the stats"))))
       .finally(() => clearTimeout(t));
   };
   const render = (s, copy) => {
-    // Daily, weekly and monthly show the last whole period unless the current one is bigger,
-    // the same rule as the README badges.
-    const pick = (now, before, a, b) => (now >= before ? [now, a] : [before, b]);
-    const vals = {
-      installs: [s.installs],
-      daily: pick(s.today.active, s.yesterday.active, "users today", "users yesterday"),
-      weekly: pick(s.week.active, s.lastWeek.active, "users this week", "users last week"),
-      monthly: pick(s.month.active, s.lastMonth.active, "users this month", "users last month"),
-    };
-    for (const [k, [n, label]] of Object.entries(vals)) {
-      box.querySelector(`[data-n="${k}"]`).textContent = fmt(n);
-      if (label) box.querySelector(`[data-l="${k}"]`).textContent = label;
-    }
+    // Every number is a total since counting started: installs, and days, weeks and months of use.
+    for (const k of ["installs", "days", "weeks", "months"]) box.querySelector(`[data-n="${k}"]`).textContent = fmt(s.total[k]);
     // The tiles stay even if a chart below goes wrong in some browser.
     try { charts(s, copy); } catch (e) { console.warn("numbers: charts", e); }
   };
   const charts = (s, copy) => {
-    // The 30 days.
+    // Every day since counting started. The gaps close up as the days add up, so a year still fits.
+    const history = s.total.history;
+    if (!s.since || !history.length) { const d = document.getElementById("days"); d.replaceChildren(el("p", "n-empty", "Counting starts with 0.1.16. Check back in a day or two.")); d.style.borderBottom = "0"; return; }
     const days = document.getElementById("days");
-    const top = Math.max(1, ...s.days.map((d) => d.active));
+    days.style.gap = history.length > 180 ? "0" : history.length > 90 ? "1px" : "";
+    const top = Math.max(1, ...history.map((d) => d.active));
     const tip = el("div", "n-tip");
     days.append(tip);
-    document.getElementById("days-from").textContent = dayName(s.days[0].day);
-    for (const d of s.days) {
+    document.getElementById("days-from").textContent = dayName(history[0].day);
+    for (const d of history) {
       const b = el("span", "n-day");
       b.tabIndex = 0;
       b.setAttribute("aria-label", `${dayName(d.day)}: ${d.active} users, ${d.new} new`);
@@ -1428,12 +1423,10 @@
       b.addEventListener("blur", () => tip.classList.remove("on"));
       days.append(b);
     }
-    // Splits: the week with more installs seen, so a Monday isn't empty.
-    const wk = s.week.active >= s.lastWeek.active ? s.week : s.lastWeek;
-    const wkLabel = wk === s.week ? "Installs seen this week" : "Installs seen last week";
-    box.querySelectorAll("[data-week]").forEach((p) => (p.textContent = wkLabel));
+    // Splits: weeks of use since the start (each install once for every week it ran).
+    box.querySelectorAll("[data-total]").forEach((p) => (p.textContent = `Weeks of use since ${dateName(s.since)}`));
     for (const holder of box.querySelectorAll("[data-split]")) {
-      const counts = Object.entries(wk[holder.dataset.split] || {}).sort((a, b) => b[1] - a[1]);
+      const counts = Object.entries(s.total[holder.dataset.split] || {}).sort((a, b) => b[1] - a[1]);
       if (!counts.length) { holder.append(el("p", "n-empty", "Nothing counted yet. Check back in a day or two.")); continue; }
       const most = counts[0][1];
       for (const [key, n] of counts) {
@@ -1451,21 +1444,21 @@
     const head = el("tr");
     ["Day", "Users", "New"].forEach((h) => head.append(el("th", "", h)));
     t.append(head);
-    for (const d of [...s.days].reverse()) {
+    for (const d of [...history].reverse()) {
       const tr = el("tr");
       [dayName(d.day), fmt(d.active), fmt(d.new)].forEach((v) => tr.append(el("td", "", v)));
       t.append(tr);
     }
     document.getElementById("nums-table").append(t);
-    if (!s.since) { days.replaceChildren(el("p", "n-empty", "Counting starts with 0.1.16. Check back in a day or two.")); days.style.borderBottom = "0"; }
     // The site's own copy: say how old it is.
+    const sub = document.getElementById("days-sub");
     if (copy) {
-      const last = s.days[s.days.length - 1].day;
+      const last = history[history.length - 1].day;
       const at = new Date(s.updated);
       const when = isNaN(at) ? dayName(last) : `${dayName(last)}, ${at.toISOString().slice(11, 16)} UTC`;
-      box.querySelector(".n-chart .n-sub").textContent = `The last 30 days, as of ${when}. Hover or tap a day for its numbers.`;
+      sub.textContent = `Every day since ${dateName(s.since)}, as of ${when}. Hover or tap a day for its numbers.`;
       document.querySelector("#days-from + span").textContent = dayName(last);
-    }
+    } else sub.textContent = `Every day since ${dateName(s.since)}. Hover or tap a day for its numbers.`;
   };
   // The live numbers first, tried twice. If this browser can't reach the relay (a blocker, a
   // network that filters workers.dev), the copy the site was deployed with, from its own address

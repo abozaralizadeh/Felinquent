@@ -33,7 +33,7 @@ The date is the one the relay itself handed back last time, the same for everyon
 
 **Where it goes.** To a small relay of ours running on Cloudflare Workers (`felinquent-reports.felinquent-report-relay.workers.dev`). The relay adds 1 to some totals and throws the ping away. The totals live in a Cloudflare D1 database in Cloudflare's European region.
 
-**What is stored.** Only totals: how many installs ever, how many were active each day, each week and each month, and for each week how many of them used each version, system, animal, chaos level and model setting. Nothing in the database belongs to any one person, so the totals are kept with no end date. They are public: [the website](https://abozaralizadeh.github.io/Felinquent/#numbers) and the README badges show them, and anyone can read them at the relay's `/v1/stats` address.
+**What is stored.** Only totals: how many installs ever, how many were active each day, each week and each month, and for each week how many of them used each version, system, animal, chaos level and model setting, plus all of those added up since counting started. Nothing in the database belongs to any one person, so the totals are kept with no end date. They are public: [the website](https://abozaralizadeh.github.io/Felinquent/#numbers) and the README badges show them, and anyone can read them at the relay's `/v1/stats` address.
 
 **What is not stored.** Your IP address. Like any web server, Cloudflare receives it with the request; the relay uses it only for a moment to stop one address from sending too many pings, never writes it down, and its request logs are turned off.
 

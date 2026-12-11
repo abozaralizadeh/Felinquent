@@ -1,6 +1,6 @@
 # Felinquent
 
-[![installs](https://img.shields.io/endpoint?url=https%3A%2F%2Ffelinquent-reports.felinquent-report-relay.workers.dev%2Fv1%2Fbadge%2Finstalls)](https://abozaralizadeh.github.io/Felinquent/#numbers) [![weekly users](https://img.shields.io/endpoint?url=https%3A%2F%2Ffelinquent-reports.felinquent-report-relay.workers.dev%2Fv1%2Fbadge%2Fweekly)](https://abozaralizadeh.github.io/Felinquent/#numbers) [![monthly users](https://img.shields.io/endpoint?url=https%3A%2F%2Ffelinquent-reports.felinquent-report-relay.workers.dev%2Fv1%2Fbadge%2Fmonthly)](https://abozaralizadeh.github.io/Felinquent/#numbers)
+[![installs](https://img.shields.io/endpoint?url=https%3A%2F%2Ffelinquent-reports.felinquent-report-relay.workers.dev%2Fv1%2Fbadge%2Finstalls)](https://abozaralizadeh.github.io/Felinquent/#numbers) [![days of use](https://img.shields.io/endpoint?url=https%3A%2F%2Ffelinquent-reports.felinquent-report-relay.workers.dev%2Fv1%2Fbadge%2Fdays)](https://abozaralizadeh.github.io/Felinquent/#numbers)
 
 A cat that lives on your desktop and does whatever it wants.
 
@@ -120,7 +120,7 @@ Issues and pull requests are welcome. Keep the hard lines: no synthetic input, n
 
 ## Privacy and terms
 
-Felinquent sends one small ping a day so the badges at the top can count installs and users. It holds the app version, Mac or Windows, which animal, the chaos level, whether the local model is on, and the date it was last counted. There's no ID in it, nothing about you, your screen, your windows or your files, and the relay only adds it to totals. Your IP address isn't stored. **Share usage counts** in the menu turns it off, and so does setting `DO_NOT_TRACK=1`. The totals are public on [the website](https://abozaralizadeh.github.io/Felinquent/#numbers).
+Felinquent sends one small ping a day so the badges at the top can count installs and days of use. It holds the app version, Mac or Windows, which animal, the chaos level, whether the local model is on, and the date it was last counted. There's no ID in it, nothing about you, your screen, your windows or your files, and the relay only adds it to totals. Your IP address isn't stored. **Share usage counts** in the menu turns it off, and so does setting `DO_NOT_TRACK=1`. The totals are public on [the website](https://abozaralizadeh.github.io/Felinquent/#numbers).
 
 Error reports are separate and only go out after you say yes. Updates come from GitHub. The full list of what leaves your computer, and what never does, is in [PRIVACY.md](PRIVACY.md). By installing or using Felinquent you agree to [TERMS.md](TERMS.md) and to that notice.
 

@@ -30,7 +30,7 @@ jobs:
       - name: Copy the usage totals
         run: |
           if curl -sf --retry 3 --max-time 20 https://felinquent-reports.felinquent-report-relay.workers.dev/v1/stats -o "$RUNNER_TEMP/stats.json" \
-            && jq -e '.today and (.days | length > 0)' "$RUNNER_TEMP/stats.json" > /dev/null; then
+            && jq -e '.today and (.days | length > 0) and (.total.history | length > 0)' "$RUNNER_TEMP/stats.json" > /dev/null; then
             cp "$RUNNER_TEMP/stats.json" site/stats.json
             echo "copied: $(jq -c '{installs, updated}' site/stats.json)"
           else
