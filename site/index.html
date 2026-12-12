@@ -451,11 +451,10 @@
 
     /* The numbers: live usage counts from the relay */
     .nums { margin-top: 44px; display: grid; gap: 18px; }
-    .n-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .n-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .n-tile { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px 24px; box-shadow: var(--shadow); }
     .n-tile-n { display: block; font: 600 clamp(2rem, 4.2vw, 2.8rem)/1.05 "Fraunces", Georgia, serif; font-variation-settings: "SOFT" 100, "WONK" 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
     .n-tile-l { display: block; margin-top: 6px; color: var(--ink-soft); font-size: .95rem; }
-    .n-note { color: var(--ink-soft); font-size: .9rem; margin-top: -4px; max-width: 46em; }
     .n-chart { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 24px; box-shadow: var(--shadow); min-width: 0; }
     .n-chart h3 { font: 600 1.05rem "Instrument Sans", system-ui, sans-serif; letter-spacing: 0; }
     .n-chart .n-sub { color: var(--ink-soft); font-size: .9rem; margin-top: 2px; }
@@ -468,7 +467,7 @@
     .n-tip.on { opacity: 1; }
     .n-splits { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 18px; }
     .n-split { margin-top: 16px; display: grid; gap: 10px; }
-    .n-split-row { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) 3em; align-items: center; gap: 10px; font-size: .92rem; }
+    .n-split-row { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) 3em; align-items: center; gap: 10px; font-size: .92rem; }
     .n-split-row b { font-weight: 500; }
     .n-split-row span { color: var(--ink-soft); text-align: right; font-variant-numeric: tabular-nums; }
     .n-split-track { height: 12px; }
@@ -480,7 +479,6 @@
     .lead a { color: var(--ginger-text); font-weight: 600; }
     .nums .n-empty { color: var(--ink-soft); font-size: .95rem; padding: 18px 0 4px; }
     @media (max-width: 860px) {
-      .n-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .n-splits { grid-template-columns: minmax(0, 1fr); }
     }
 
@@ -944,26 +942,23 @@
     <div class="wrap">
       <p class="kicker reveal">06 / how many</p>
       <h2 class="reveal">How many are out there.</h2>
-      <p class="lead reveal">Live totals from the app's one anonymous ping a day, all of it since counting started with 0.1.16 on 10 Nov 2026. There's no ID and nothing about you in it, and <b>Share usage counts</b> in the menu turns it off. <a class="inline" href="https://github.com/abozaralizadeh/Felinquent/blob/main/PRIVACY.md">What exactly is sent</a>.</p>
+      <p class="lead reveal">Counted live from the app's one anonymous ping a day, since counting started on 10 Nov 2026. There's no ID and nothing about you in it, and <b>Share usage counts</b> in the menu turns it off. <a class="inline" href="https://github.com/abozaralizadeh/Felinquent/blob/main/PRIVACY.md">What exactly is sent</a>.</p>
       <div class="nums reveal" id="nums">
         <div class="n-tiles">
           <div class="n-tile"><span class="n-tile-n" data-n="installs">&hellip;</span><span class="n-tile-l">installs</span></div>
-          <div class="n-tile"><span class="n-tile-n" data-n="days">&hellip;</span><span class="n-tile-l">days of use</span></div>
-          <div class="n-tile"><span class="n-tile-n" data-n="weeks">&hellip;</span><span class="n-tile-l">weeks of use</span></div>
-          <div class="n-tile"><span class="n-tile-n" data-n="months">&hellip;</span><span class="n-tile-l">months of use</span></div>
+          <div class="n-tile"><span class="n-tile-n" data-n="days">&hellip;</span><span class="n-tile-l">days of use, all installs added up</span></div>
         </div>
-        <p class="n-note">All since 10 Nov 2026. A day of use is one install running on one day, and weeks and months count the same way: three installs that run all week make 21 days of use and 3 weeks of use.</p>
         <div class="n-chart">
           <h3>Daily users</h3>
           <p class="n-sub" id="days-sub">Every day since 10 Nov 2026. Hover or tap a day for its numbers.</p>
           <div class="n-days" id="days" role="img" aria-label="Daily users on every day since counting started"></div>
-          <div class="n-days-axis"><span id="days-from"></span><span>today</span></div>
+          <div class="n-days-axis"><span id="days-from"></span><span>today, so far</span></div>
         </div>
         <div class="n-splits">
           <div class="n-chart"><h3>Mac or Windows</h3><p class="n-sub" data-total></p><div class="n-split" data-split="os"></div></div>
-          <div class="n-chart"><h3>Which animal</h3><p class="n-sub" data-total></p><div class="n-split" data-split="character"></div></div>
+          <div class="n-chart"><h3>Which character</h3><p class="n-sub" data-total></p><div class="n-split" data-split="character"></div></div>
         </div>
-        <details class="n-nums-table"><summary>All of it as a table</summary><div id="nums-table"></div></details>
+        <details class="n-nums-table"><summary>Every day as a table</summary><div id="nums-table"></div></details>
       </div>
     </div>
   </section>
@@ -1372,10 +1367,22 @@
   const box = document.getElementById("nums");
   if (!box) return;
   const URL_STATS = "https://felinquent-reports.felinquent-report-relay.workers.dev/v1/stats";
-  const NAMES = { mac: "Mac", windows: "Windows", tabby: "Tabby", inky: "Inky", pearl: "Pearl", mochi: "Mochi", bandit: "Bandit", biscuit: "Biscuit", chili: "Chili", clover: "Clover", hazel: "Hazel", other: "Other", unknown: "Not set" };
+  // "other" is any character that isn't one of the nine built in: added from a file or the list.
+  const NAMES = { mac: "Mac", windows: "Windows", tabby: "Tabby", inky: "Inky", pearl: "Pearl", mochi: "Mochi", bandit: "Bandit", biscuit: "Biscuit", chili: "Chili", clover: "Clover", hazel: "Hazel", other: "Added characters", unknown: "Not set" };
   const fmt = (n) => n.toLocaleString("en-US");
   const dayName = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
   const dateName = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  // Whole percents that add up to 100: round down, then give the points left to the biggest
+  // remainders (largest remainder), so 93 + 7 never shows as 93 + 8.
+  const shares = (ns) => {
+    const all = ns.reduce((a, n) => a + n, 0);
+    const raw = ns.map((n) => (n / all) * 100);
+    const out = raw.map(Math.floor);
+    const order = raw.map((r, i) => [r - out[i], i]).sort((a, b) => b[0] - a[0]);
+    const left = 100 - out.reduce((a, n) => a + n, 0);
+    for (let k = 0; k < left; k++) out[order[k][1]]++;
+    return out;
+  };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const fail = (msg) => { box.querySelectorAll("[data-n]").forEach((n) => (n.textContent = "?")); const d = document.getElementById("days"); d.replaceChildren(el("p", "n-empty", msg)); d.style.border = "0"; };
   // One try at an address, given up after ms; only a real stats answer counts.
@@ -1388,8 +1395,9 @@
       .finally(() => clearTimeout(t));
   };
   const render = (s, copy) => {
-    // Every number is a total since counting started: installs, and days, weeks and months of use.
-    for (const k of ["installs", "days", "weeks", "months"]) box.querySelector(`[data-n="${k}"]`).textContent = fmt(s.total[k]);
+    // Both numbers are totals since counting started: installs, and days of use (one install
+    // running on one day is one day of use).
+    for (const k of ["installs", "days"]) box.querySelector(`[data-n="${k}"]`).textContent = fmt(s.total[k]);
     // The tiles stay even if a chart below goes wrong in some browser.
     try { charts(s, copy); } catch (e) { console.warn("numbers: charts", e); }
   };
@@ -1406,12 +1414,12 @@
     for (const d of history) {
       const b = el("span", "n-day");
       b.tabIndex = 0;
-      b.setAttribute("aria-label", `${dayName(d.day)}: ${d.active} users, ${d.new} new`);
+      b.setAttribute("aria-label", `${dayName(d.day)}: ${d.active} users, ${d.new} new installs`);
       const bar = el("i");
       bar.style.height = d.active ? `${Math.max(2, (d.active / top) * 100)}%` : "0";
       b.append(bar);
       const show = () => {
-        tip.textContent = `${dayName(d.day)}: ${fmt(d.active)} user${d.active === 1 ? "" : "s"}, ${fmt(d.new)} new`;
+        tip.textContent = `${dayName(d.day)}: ${fmt(d.active)} user${d.active === 1 ? "" : "s"}, ${fmt(d.new)} new install${d.new === 1 ? "" : "s"}`;
         // Centred on the bar, but kept inside the chart at both ends.
         const half = tip.offsetWidth / 2;
         tip.style.left = `${Math.min(Math.max(b.offsetLeft + b.offsetWidth / 2, half), days.clientWidth - half)}px`;
@@ -1423,26 +1431,29 @@
       b.addEventListener("blur", () => tip.classList.remove("on"));
       days.append(b);
     }
-    // Splits: weeks of use since the start (each install once for every week it ran).
-    box.querySelectorAll("[data-total]").forEach((p) => (p.textContent = `Weeks of use since ${dateName(s.since)}`));
+    // Splits: each one's share of the use since the start, in whole percents that add up to 100.
+    // The relay keeps them as weeks of use (each install once for every week it ran), so an
+    // install that runs every week counts more than one tried once.
+    box.querySelectorAll("[data-total]").forEach((p) => (p.textContent = `Share of use since ${dateName(s.since)}`));
     for (const holder of box.querySelectorAll("[data-split]")) {
-      const counts = Object.entries(s.total[holder.dataset.split] || {}).sort((a, b) => b[1] - a[1]);
+      const counts = Object.entries(s.total[holder.dataset.split] || {}).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
       if (!counts.length) { holder.append(el("p", "n-empty", "Nothing counted yet. Check back in a day or two.")); continue; }
-      const most = counts[0][1];
-      for (const [key, n] of counts) {
+      const pct = shares(counts.map(([, n]) => n));
+      const all = counts.reduce((a, [, n]) => a + n, 0);
+      counts.forEach(([key, n], i) => {
         const row = el("div", "n-split-row");
         const track = el("div", "n-split-track");
         const fill = el("i");
-        fill.style.width = `${(n / most) * 100}%`;
+        fill.style.width = `${(n / all) * 100}%`;
         track.append(fill);
-        row.append(el("b", "", NAMES[key] || key), track, el("span", "", fmt(n)));
+        row.append(el("b", "", NAMES[key] || key), track, el("span", "", pct[i] ? `${pct[i]}%` : "<1%"));
         holder.append(row);
-      }
+      });
     }
     // The table view.
     const t = el("table");
     const head = el("tr");
-    ["Day", "Users", "New"].forEach((h) => head.append(el("th", "", h)));
+    ["Day", "Users", "New installs"].forEach((h) => head.append(el("th", "", h)));
     t.append(head);
     for (const d of [...history].reverse()) {
       const tr = el("tr");
