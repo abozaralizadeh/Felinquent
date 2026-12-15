@@ -16,20 +16,29 @@
       document.head.appendChild(ga);
     }
   </script>
-  <title>Felinquent, a cat that lives on your computer</title>
-  <meta name="description" content="A desktop cat for macOS and Windows that naps on your windows, sits on what you're reading and ignores you when you call. Runs offline, never touches your mouse or keyboard.">
+  <title>Felinquent, a free desktop pet cat for Mac and Windows</title>
+  <meta name="description" content="A free desktop pet for Mac and Windows. A cat, fox, raccoon or dog naps on your windows, sits on what you're reading and ignores you. Runs offline.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Abozar Alizadeh">
   <meta name="theme-color" content="#FFF8EF" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#16100C" media="(prefers-color-scheme: dark)">
   <link rel="canonical" href="https://abozaralizadeh.github.io/Felinquent/">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Felinquent">
+  <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://abozaralizadeh.github.io/Felinquent/">
-  <meta property="og:title" content="Felinquent, a cat that lives on your computer">
-  <meta property="og:description" content="It naps on your windows, sits on what you're reading and ignores you when you call. Local only, no screen capture, never touches your input.">
+  <meta property="og:title" content="Felinquent, a desktop pet cat for Mac and Windows">
+  <meta property="og:description" content="It naps on your windows, sits on what you're reading and ignores you when you call. Free for Mac and Windows, runs offline and never touches your input.">
   <meta property="og:image" content="https://abozaralizadeh.github.io/Felinquent/assets/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Six cartoon animals sitting on the edge of a window, next to the word Felinquent">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Six cartoon animals sitting on top of a window, under the words: A cat that lives on your computer. A free desktop pet for Mac and Windows.">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Felinquent, a desktop pet cat for Mac and Windows">
+  <meta name="twitter:description" content="It naps on your windows, sits on what you're reading and ignores you when you call. Free for Mac and Windows, runs offline.">
+  <meta name="twitter:image" content="https://abozaralizadeh.github.io/Felinquent/assets/og.png">
+  <meta name="twitter:image:alt" content="Six cartoon animals sitting on top of a window, under the words: A cat that lives on your computer.">
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -545,6 +554,145 @@
       .footer-cat { width: 74px; }
     }
   </style>
+  <!-- Structured data for search engines. tests/site.test.ts checks the FAQ part matches the FAQ on the page. -->
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://abozaralizadeh.github.io/Felinquent/#website",
+        "url": "https://abozaralizadeh.github.io/Felinquent/",
+        "name": "Felinquent",
+        "description": "A free desktop pet for Mac and Windows.",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://abozaralizadeh.github.io/Felinquent/#author"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://abozaralizadeh.github.io/Felinquent/#author",
+        "name": "Abozar Alizadeh",
+        "url": "https://abozaralizadeh.github.io/",
+        "sameAs": [
+          "https://github.com/abozaralizadeh"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://abozaralizadeh.github.io/Felinquent/#app",
+        "name": "Felinquent",
+        "url": "https://abozaralizadeh.github.io/Felinquent/",
+        "description": "A desktop pet for Mac and Windows. A cat, fox, raccoon, dog or one of their friends lives on top of your windows: it naps on them, sits on what you're reading, knocks drawn mugs off and ignores you when you call. It runs offline, never takes screenshots and never touches your mouse or keyboard. An optional small local AI model through Ollama plans what it does next.",
+        "applicationCategory": "DesktopEnhancementApplication",
+        "applicationSubCategory": "Desktop pet",
+        "operatingSystem": "macOS, Windows 10, Windows 11",
+        "downloadUrl": [
+          "https://github.com/abozaralizadeh/Felinquent/releases/latest/download/Felinquent.dmg",
+          "https://github.com/abozaralizadeh/Felinquent/releases/latest/download/Felinquent-setup.exe"
+        ],
+        "installUrl": "https://abozaralizadeh.github.io/Felinquent/#install",
+        "image": "https://abozaralizadeh.github.io/Felinquent/assets/og.png",
+        "screenshot": "https://abozaralizadeh.github.io/Felinquent/assets/demo-poster.jpg",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "isAccessibleForFree": true,
+        "license": "https://github.com/abozaralizadeh/Felinquent/blob/main/LICENSE",
+        "author": {
+          "@id": "https://abozaralizadeh.github.io/Felinquent/#author"
+        },
+        "sameAs": [
+          "https://github.com/abozaralizadeh/Felinquent"
+        ]
+      },
+      {
+        "@type": "VideoObject",
+        "@id": "https://abozaralizadeh.github.io/Felinquent/#demo",
+        "name": "Felinquent playground demo",
+        "description": "Tabby walks along the top of a code window and lies down. A pointer pets it until it swats, pokes it, then picks it up and carries it over to a video window, where it lands and grooms.",
+        "thumbnailUrl": "https://abozaralizadeh.github.io/Felinquent/assets/demo-poster.jpg",
+        "contentUrl": "https://abozaralizadeh.github.io/Felinquent/assets/demo.mp4",
+        "embedUrl": "https://abozaralizadeh.github.io/Felinquent/#demo",
+        "uploadDate": "2026-11-04T00:00:00+01:00",
+        "duration": "PT34S"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://abozaralizadeh.github.io/Felinquent/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does it do anything useful?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It keeps you company and gets in your way a little, on purpose. It never does anything that could lose your work."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can it see my screen?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It never takes screenshots or records anything. It knows where your windows are and how big they are, how long you've been idle and whether the camera or mic is in use. That's the whole list."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need the AI model?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The rules brain does the whole job. The model is an extra: gemma3:1b through Ollama, a download of about 815 MB (plus Ollama if you don't have it: about 230 MB on a Mac, 1.7 GB on Windows) that runs on your own computer. Turn it on in the menu and the app offers to set both up. It unloads itself while the cat naps. Want a bigger one? Pull any model with Ollama and pick it in the menu's Model list. If your computer is short on memory, or has no graphics chip Ollama can use, leave it out. You won't miss much."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will it slow my Mac down?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It's built to stay light. Reading the window list four times a second costs about 6 ms of work per second on the test Mac. Nobody has run the whole app for a full day and measured it yet, so take that as a first number."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How finished is it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It's an early working prototype. The brain, the rules and the animation are built and tested, and the Mac app runs on real windows. You can download it now, but it isn't signed with an Apple Developer ID yet, so macOS asks you to confirm it the first time. You'll find rough edges."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Windows? Linux?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Windows 10 and 11 (64-bit) since 0.1.12: download it above. There's no Linux desktop version. The browser playground runs anywhere."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it at work, or put it in something I sell?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Personal and other non-commercial use is free. The code is under PolyForm Noncommercial 1.0.0 and the art under CC BY-NC 4.0, so for anything commercial, ask first."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who drew the animals?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The characters are AI-assisted drawings. Everything they do is animated in code from those drawings. The walk, for example, is rigged from one standing pose, so the paws stay planted."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -580,7 +728,7 @@
     <div class="wrap">
       <span class="pill"><b>Mac + Windows</b> early preview, runs offline</span>
       <h1>A <em>cat</em> that lives on your computer.</h1>
-      <p class="sub">It naps on your windows, sits on whatever you're reading and ignores you when you call. Everything stays on your computer, and it never touches your mouse or keyboard.</p>
+      <p class="sub">A free desktop pet for Mac and Windows. It naps on your windows, sits on whatever you're reading and ignores you when you call. Everything stays on your computer, and it never touches your mouse or keyboard.</p>
       <div class="cta">
         <a class="btn primary" href="https://github.com/abozaralizadeh/Felinquent"><svg aria-hidden="true"><use href="#gh"/></svg>View on GitHub</a>
         <a class="btn" href="#install">Install</a>

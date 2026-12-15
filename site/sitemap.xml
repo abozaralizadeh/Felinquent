@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://abozaralizadeh.github.io/Felinquent/</loc>
+    <image:image><image:loc>https://abozaralizadeh.github.io/Felinquent/assets/og.png</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://abozaralizadeh.github.io/Felinquent/assets/demo-poster.jpg</video:thumbnail_loc>
+      <video:title>Felinquent playground demo</video:title>
+      <video:description>Tabby walks along the top of a code window and lies down. A pointer pets it until it swats, pokes it, then picks it up and carries it over to a video window, where it lands and grooms.</video:description>
+      <video:content_loc>https://abozaralizadeh.github.io/Felinquent/assets/demo.mp4</video:content_loc>
+      <video:duration>34</video:duration>
+    </video:video>
+  </url>
+</urlset>
