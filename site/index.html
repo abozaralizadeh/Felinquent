@@ -10,10 +10,13 @@
     gtag("js", new Date());
     gtag("config", "G-2LT7TN9DDK");
     if (location.hostname === "abozaralizadeh.github.io") {
-      const ga = document.createElement("script");
-      ga.async = true;
-      ga.src = "https://www.googletagmanager.com/gtag/js?id=G-2LT7TN9DDK";
-      document.head.appendChild(ga);
+      // Loaded once the page has, so it never holds up the first paint.
+      addEventListener("load", () => setTimeout(() => {
+        const ga = document.createElement("script");
+        ga.async = true;
+        ga.src = "https://www.googletagmanager.com/gtag/js?id=G-2LT7TN9DDK";
+        document.head.appendChild(ga);
+      }), { once: true });
     }
   </script>
   <title>Felinquent, a free desktop pet cat for Mac and Windows</title>
@@ -358,6 +361,7 @@
       width: calc(var(--fw) * .62px); height: calc(var(--fh) * .62px); background: var(--src) 0 0 / 200% 100% no-repeat;
       margin: calc(158px - var(--fh) * .62px) auto 18px; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1);
     }
+    .js .portrait:not(.on) { background-image: none; }
     .who:hover .portrait, .who:focus-within .portrait { background-position: 100% 0; transform: translateY(-3px) scale(1.03); }
     .who > div:last-child { display: flex; flex-direction: column; flex: 1; }
     .who h3 { font-size: 1.55rem; display: flex; align-items: baseline; gap: 10px; }
@@ -634,6 +638,14 @@
           },
           {
             "@type": "Question",
+            "name": "Is it like Shimeji and the other desktop pets?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Same idea: a little animal that lives on your screen. The difference is how it decides. It knows where your windows are, whether you're idle, in a call or watching something full screen, and what it's in the mood for, then picks what to do with rules, or with a small local LLM if you turn one on. So it naps on the window you're using, sulks after you shoo it and stays out of the way in a meeting."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Can it see my screen?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -779,7 +791,7 @@
         <div class="browser">
           <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>Felinquent playground</span></div>
           <div class="clip-video">
-            <video id="demo-video" width="1600" height="900" muted loop playsinline controls preload="none" poster="assets/demo-poster.jpg" aria-label="Tabby walks along the top of a code window and lies down. A pointer pets it until it swats, pokes it, then picks it up and carries it over to a video window, where it lands and grooms.">
+            <video id="demo-video" width="1600" height="900" muted loop playsinline controls preload="none" poster="assets/demo-poster.webp" aria-label="Tabby walks along the top of a code window and lies down. A pointer pets it until it swats, pokes it, then picks it up and carries it over to a video window, where it lands and grooms.">
               <source src="assets/demo.mp4" type="video/mp4">
             </video>
             <button class="clip-toggle" id="demo-toggle" type="button" aria-label="Pause the video" hidden>
@@ -788,7 +800,7 @@
             </button>
           </div>
         </div>
-        <figcaption>Recorded in the browser playground: the same brain and the same animals as the Mac app, on pretend windows. Real time, nothing sped up.</figcaption>
+        <figcaption>Recorded in the browser playground: the same brain and the same animals as the app on Mac and Windows, on pretend windows. Real time, nothing sped up.</figcaption>
       </figure>
     </div>
   </section>
@@ -855,7 +867,7 @@
     <div class="wrap">
       <p class="kicker reveal">02 / the cast</p>
       <h2 class="reveal">Nine of them. None of them listen.</h2>
-      <p class="lead reveal">Three cats, a fox, a raccoon, two dogs, a rabbit and a squirrel. Same app, very different manners. Hover one to pet it.</p>
+      <p class="lead reveal">Nine desktop pets: three cats, a fox, a raccoon, two dogs, a rabbit and a squirrel. Same app, very different manners. Hover one to pet it.</p>
       <div class="cast">
         <article class="who reveal" style="--tint:#FDDCB6">
           <div class="portrait" role="img" aria-label="Tabby, an orange tabby cat" style="--src:url(assets/card-tabby.webp);--fw:186;--fh:243"></div>
@@ -1002,8 +1014,8 @@
         <article class="card full reveal">
           <div>
             <div class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="11" width="26" height="26" rx="6"/><path d="M18 4v7M30 4v7M18 37v7M30 37v7M4 18h7M4 30h7M37 18h7M37 30h7"/><path d="M24 17l1.9 5.1L31 24l-5.1 1.9L24 31l-1.9-5.1L17 24l5.1-1.9Z" fill="var(--ginger)" stroke="none"/></svg></div>
-            <h3 style="margin-top:14px">A small brain, if you want one</h3>
-            <p style="margin-top:12px">A rules brain runs it out of the box. Turn on a small model through Ollama and it plans what the cat does next and gives it thoughts in a little bubble. It runs on your computer, gets no tools and can only choose from the menu it's handed, so it can be odd but never out of line.</p>
+            <h3 style="margin-top:14px">A small local LLM, if you want one</h3>
+            <p style="margin-top:12px">A rules brain runs it out of the box. Turn on a small local model through Ollama and it plans what the cat does next and gives it thoughts in a little bubble. It runs on your computer, gets no tools and can only choose from the menu it's handed, so it can be odd but never out of line.</p>
           </div>
           <ul class="menu" aria-label="An example of the menu the brain picks from">
             <li>sit on the open window</li>
@@ -1019,8 +1031,8 @@
   <section class="band" id="install">
     <div class="wrap">
       <p class="kicker reveal">04 / get it</p>
-      <h2 class="reveal">Get it for your Mac or PC.</h2>
-      <p class="lead reveal">A normal app. On a Mac it lives in your menu bar, on Windows by the clock.</p>
+      <h2 class="reveal">Get it free for your Mac or PC.</h2>
+      <p class="lead reveal">A normal desktop app, and free. On a Mac it lives in your menu bar, on Windows by the clock.</p>
       <div class="install">
         <div class="panel reveal">
           <h3>On a Mac</h3>
@@ -1099,7 +1111,7 @@
         <div class="n-chart">
           <h3>Daily users</h3>
           <p class="n-sub" id="days-sub">Every day since 10 Nov 2026. Hover or tap a day for its numbers.</p>
-          <div class="n-days" id="days" role="img" aria-label="Daily users on every day since counting started"></div>
+          <div class="n-days" id="days" role="group" aria-label="Daily users on every day since counting started"></div>
           <div class="n-days-axis"><span id="days-from"></span><span>today, so far</span></div>
         </div>
         <div class="n-splits">
@@ -1119,6 +1131,10 @@
         <details open>
           <summary>Does it do anything useful?</summary>
           <p>No. It keeps you company and gets in your way a little, on purpose. It never does anything that could lose your work.</p>
+        </details>
+        <details>
+          <summary>Is it like Shimeji and the other desktop pets?</summary>
+          <p>Same idea: a little animal that lives on your screen. The difference is how it decides. It knows where your windows are, whether you're idle, in a call or watching something full screen, and what it's in the mood for, then picks what to do with rules, or with a small local LLM if you turn one on. So it naps on the window you're using, sulks after you shoo it and stays out of the way in a meeting.</p>
         </details>
         <details>
           <summary>Can it see my screen?</summary>
@@ -1215,6 +1231,17 @@
       e.target.classList.add("in"); io.unobserve(e.target);
     }), { rootMargin: "0px 0px -8% 0px" });
     reveals.forEach((el) => io.observe(el));
+  }
+
+  // Character portraits load as they come near the screen, not with the page.
+  const pics = document.querySelectorAll(".portrait");
+  if (!("IntersectionObserver" in window)) pics.forEach((el) => el.classList.add("on"));
+  else {
+    const near = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("on"); near.unobserve(e.target);
+    }), { rootMargin: "600px 0px" });
+    pics.forEach((el) => near.observe(el));
   }
 
   // The recording plays while it's on screen. With reduced motion it waits for a click.
@@ -1562,7 +1589,8 @@
     for (const d of history) {
       const b = el("span", "n-day");
       b.tabIndex = 0;
-      b.setAttribute("aria-label", `${dayName(d.day)}: ${d.active} users, ${d.new} new installs`);
+      b.setAttribute("role", "img");
+      b.setAttribute("aria-label", `${dayName(d.day)}: ${d.active} user${d.active === 1 ? "" : "s"}, ${d.new} new install${d.new === 1 ? "" : "s"}`);
       const bar = el("i");
       bar.style.height = d.active ? `${Math.max(2, (d.active / top) * 100)}%` : "0";
       b.append(bar);
